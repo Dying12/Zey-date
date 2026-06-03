@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zey ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#ffeaf4);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.container{
+    z-index:10;
+    padding:20px;
+}
+
+h1{
+    color:#ff4f87;
+    margin-bottom:20px;
+    font-size:clamp(2rem,8vw,3rem);
+}
+
+p{
+    color:#666;
+    margin-bottom:20px;
+    font-size:1.2rem;
+}
+
+img{
+    width:250px;
+    max-width:80vw;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff4f87;
+    color:white;
+    font-size:22px;
+    padding:15px 35px;
+    margin-right:20px;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:#ddd;
+    color:#333;
+    font-size:22px;
+    padding:15px 35px;
+    position:relative;
+}
+
+.heart{
+    position:absolute;
+    color:pink;
+    animation:float 8s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Hi Zey Sayang 🥺❤️</h1>
+
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute cat">
+
+    <p>
+        Sebelum tu, I nak minta maaf kalau ada salah silap yang buat you terasa...
+    </p>
+
+    <h2 style="
+        color:#ff4f87;
+        margin-bottom:25px;
+        font-size:1.8rem;
+    ">
+        Boleh tak I tebus semuanya dengan bawa Zey keluar date? 🥺🌹❤️
+    </h2>
+
+    <button id="yesBtn">YES ❤️</button>
+    <button id="noBtn">NO 😢</button>
+
+</div>
+
+<script>
+
+// Floating Hearts
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+    document.body.appendChild(heart);
+}
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+let yesSize=22;
+let count=0;
+
+const messages=[
+"NO 😢",
+"Yakin? 🥺",
+"Betul ni? 😭",
+"Think again ❤️",
+"Please? 🌹",
+"Pretty please? 🥹",
+"Jangan la mcm ni 😭",
+"I nak you 🥺",
+"Taknak ke date ngan I? ❤️",
+"Kesian I tau 🥹",
+"I dah beli bunga 🌹",
+"Majuk nanti 😭",
+"Last chance 😳",
+"Tekan YES je ❤️"
+];
+
+function moveButton(){
+
+    const maxX=window.innerWidth-150;
+    const maxY=window.innerHeight-100;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    noBtn.innerHTML=messages[count % messages.length];
+    count++;
+
+    yesSize += 10;
+
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding =
+        (15 + count * 2) + "px " +
+        (35 + count * 3) + "px";
+
+    let scale = Math.max(0.25, 1 - count * 0.08);
+    noBtn.style.transform = `scale(${scale})`;
+}
+
+// Desktop
+noBtn.addEventListener("mouseover", moveButton);
+
+// Mobile
+noBtn.addEventListener("touchstart", (e)=>{
+    e.preventDefault();
+    moveButton();
+});
+
+// Backup
+noBtn.addEventListener("click", (e)=>{
+    e.preventDefault();
+    moveButton();
+});
+
+// YES BUTTON
+yesBtn.addEventListener("click", ()=>{
+
+    for(let i=0;i<100;i++){
+
+        let heart=document.createElement("div");
+
+        heart.innerHTML="💖";
+
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="-20px";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        heart.style.pointerEvents="none";
+        heart.style.zIndex="9999";
+
+        document.body.appendChild(heart);
+
+        heart.animate([
+            {
+                transform:"translateY(0px) rotate(0deg)",
+                opacity:1
+            },
+            {
+                transform:`translateY(${window.innerHeight+100}px) rotate(720deg)`,
+                opacity:0
+            }
+        ],{
+            duration:3000 + Math.random()*2000,
+            iterations:1
+        });
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+    }
+
+    setTimeout(()=>{
+
+        document.body.innerHTML=`
+
+        <div style="
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:linear-gradient(135deg,#ffd6e7,#ffeaf4);
+            text-align:center;
+            padding:20px;
+        ">
+
+            <h1 style="
+                color:#ff4f87;
+                font-size:clamp(2rem,8vw,4rem);
+                margin-bottom:20px;
+            ">
+                YAYYY!! ❤️🥰
+            </h1>
+
+            <img
+            src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif"
+            style="
+                width:300px;
+                max-width:80vw;
+                border-radius:20px;
+            ">
+
+            <h2 style="
+                color:#555;
+                margin-top:20px;
+            ">
+                Akhirnya dapat juga date dengan Zey 🥺❤️
+            </h2>
+
+            <p style="
+                margin-top:15px;
+                font-size:1.3rem;
+                color:#666;
+            ">
+                Thank you sebab bagi I peluang ❤️<br>
+                I akan buat yg terbaik utk you Zey 🥺🌹💕
+            </p>
+		
+	<p style="
+    margin-top:25px;
+    font-size:1.1rem;
+    color:#ff4f87;
+    font-weight:bold;
+">
+    Love,<br>
+    Yiee ❤️
+</p>
+
+        </div>
+        `;
+
+    },1200);
+
+});
+
+</script>
+
+</body>
+</html>
